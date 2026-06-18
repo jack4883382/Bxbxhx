@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matrimonio di Nunzio e Carla</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Monsieur+La+Doulaise&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --verde-salvia: #879883;
+            --verde-scuro: #5b6b58;
+            --oro: #c5a059;
+            --bianco-avorio: #fdfbf7;
+            --grigio-testo: #4a4a4a;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #f4f1ea;
+            color: var(--grigio-testo);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* --- SCHERMATA DI BENVENUTO: LA BUSTA --- */
+        .envelope-wrapper {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #2c352a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            transition: opacity 1.2s ease-in-out, visibility 1.2s;
+        }
+
+        .envelope {
+            position: relative;
+            width: 90%;
+            max-width: 550px;
+            height: 380px;
+            background-color: var(--verde-salvia);
+            border-radius: 6px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            cursor: pointer;
+            transition: transform 0.5s ease;
+        }
+
+        .envelope:hover {
+            transform: scale(1.02);
+        }
+
+        /* Lembo superiore della busta */
+        .envelope::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 275px solid transparent;
+            border-right: 275px solid transparent;
+            border-top: 190px solid var(--verde-scuro);
+            transform-origin: top;
+            transition: transform 0.6s ease 0.4s;
+            z-index: 2;
+        }
+        @media(max-width: 600px) {
+            .envelope::before {
+                border-left-width: calc(45vw);
+                border-right-width: calc(45vw);
+            }
+        }
+
+        /* Sigillo di Ceralacca */
+        .wax-seal {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 90px;
+            height: 90px;
+            background: radial-gradient(circle, #a32626 60%, #7a1c1c 100%);
+            border-radius: 50%;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5), inset 0 2px 4px rgba(255,255,255,0.3);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+            transition: transform 0.5s ease, opacity 0.5s ease;
+        }
+
+        .wax-seal::after {
+            content: "NC";
+            font-family: 'Cinzel', serif;
+            color: #f3d1d1;
+            font-size: 24px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            border: 2px double #f3d1d1;
+            border-radius: 50%;
+            width: 70px;
+            height: 70px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.6);
+        }
+
+        .envelope-wrapper.open .envelope::before {
+            transform: rotateX(180deg);
+            z-index: 0;
+        }
+
+        .envelope-wrapper.open .wax-seal {
+            transform: translate(-50%, -50%) scale(0);
+            opacity: 0;
+        }
+
+        .envelope-wrapper.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        /* --- CONTENUTO DEL SITO (INVITO) --- */
+        .main-content {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 1.5s ease 1s, transform 1.5s ease 1s;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .main-content.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .invitation-card {
+            background-color: var(--bianco-avorio);
+            border: 2px solid var(--oro);
+            padding: 60px 40px;
+            text-align: center;
+            border-radius: 4px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            position: relative;
+        }
+
+        /* Angoli decorativi stile classico */
+        .invitation-card::before {
+            content: "";
+            position: absolute;
+            top: 15px; left: 15px; right: 15px; bottom: 15px;
+            border: 1px solid rgba(197, 160, 89, 0.3);
+            pointer-events: none;
+        }
+
+        .sposi-nomi {
+            font-family: 'Monsieur La Doulaise', cursive;
+            font-size: 4.5rem;
+            color: var(--oro);
+            margin-bottom: 10px;
+            line-height: 1.1;
+        }
+
+        .ampersand {
+            font-family: 'Cinzel', serif;
+            font-size: 1.8rem;
+            display: block;
+            margin: 10px 0;
+            color: var(--grigio-testo);
+        }
+
+        .annuncio {
+            font-family: 'Cinzel', serif;
+            font-size: 1.1rem;
+            letter-spacing: 2px;
+            margin: 30px 0;
+            text-transform: uppercase;
+        }
+
+        .data-matrimonio {
+            font-family: 'Cinzel', serif;
+            font-size: 2rem;
+            color: var(--verde-scuro);
+            margin: 20px 0;
+            font-weight: 600;
+        }
+
+        /* --- COUNTDOWN --- */
+        .countdown-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 40px 0;
+        }
+
+        .countdown-box {
+            background: white;
+            border: 1px solid rgba(197, 160, 89, 0.4);
+            padding: 15px;
+            border-radius: 4px;
+            min-width: 80px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+        }
+
+        .countdown-number {
+            font-family: 'Cinzel', serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--oro);
+        }
+
+        .countdown-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #888;
+            margin-top: 5px;
+        }
+
+        /* --- DETTAGLI LOCATION E MAPPE --- */
+        .dettagli-sezione {
+            margin-top: 50px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .dettagli-sezione {
+                grid-template-columns: 1fr;
+            }
+            .sposi-nomi { font-size: 3.5rem; }
+        }
+
+        .location-card {
+            background: white;
+            padding: 30px;
+            border-radius: 4px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+            border-top: 4px solid var(--verde-salvia);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .location-card h3 {
+            font-family: 'Cinzel', serif;
+            color: var(--verde-scuro);
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .location-card p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .map-container {
+            width: 100%;
+            height: 250px;
+            border-radius: 4px;
+            overflow: hidden;
+            border: 1px solid #e0e0e0;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="envelope-wrapper" id="envelopeWrapper">
+        <div class="envelope" onclick="apriBusta()">
+            <div class="wax-seal"></div>
+        </div>
+    </div>
+
+    <div class="main-content" id="mainContent">
+        <div class="invitation-card">
+            
+            <h1 class="sposi-nomi">Nunzio Caruso</h1>
+            <span class="ampersand">&</span>
+            <h1 class="sposi-nomi">Carla Gueli</h1>
+            
+            <p class="annuncio">sono lieti di ann
